@@ -75,13 +75,13 @@ public static class Program
         var whitelistOption = new Option<string?>(
             new[] { "--whitelist", "-w" },
             () => null,
-            "Provide a path to a JSON-File (local or remote - remote will be downloaded automatically if available) containing a list of license-types, which are the only ones allowed, when validating the determined license-types. Any license-type which is not in the whitelist will cause the validation to fail. '--whitelist' and '--blacklist' are mutually exclusive!");
+            "Provide a path to a JSON-File (local or remote - remote will be downloaded automatically if available) containing a list of license-types, which are the only ones allowed, when validating the determined license-types. For composite licenses, AND requires both sides and OR requires at least one. '--whitelist' and '--blacklist' are mutually exclusive!");
         rootCommand.AddOption(whitelistOption);
 
         var blacklistOption = new Option<string?>(
             new[] { "--blacklist", "-b" },
             () => null,
-            "Provide a path to a JSON-File (local or remote - remote will be downloaded automatically if available) containing a list of license-types, which are the only ones disallowed, when validating the determined license-types. Any license-type that is the same as within that blacklist will cause the validation to fail. Any other license-type is allowed. '--whitelist' and '--blacklist' are mutually exclusive!");
+            "Provide a path to a JSON-File (local or remote - remote will be downloaded automatically if available) containing a list of license-types, which are the only ones disallowed, when validating the determined license-types. For composite licenses, AND requires both sides and OR requires at least one. '--whitelist' and '--blacklist' are mutually exclusive!");
         rootCommand.AddOption(blacklistOption);
 
         var exportTextsOption = new Option<string?>(
