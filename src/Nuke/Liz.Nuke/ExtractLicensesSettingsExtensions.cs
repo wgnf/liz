@@ -409,7 +409,7 @@ public static class ExtractLicensesSettingsExtensions
     /// <summary>
     ///     <para>
     ///         Set a list of license-types, which are the only ones allowed, when validating the determined license-types.
-    ///         Any license-type which is not in the whitelist will cause the validation to fail.
+    ///         For composite licenses, AND requires both sides and OR requires at least one.
     ///     </para>
     ///     <para>
     ///         This option is mutually exclusive with "LicenseTypeBlacklist" and "LicenseTypeBlacklistFilePath"
@@ -443,7 +443,7 @@ public static class ExtractLicensesSettingsExtensions
     ///     <para>
     ///         Set a path to a JSON-File (local or remote - remote will be downloaded automatically if available) containing
     ///         a list of license-types, which are the only ones allowed, when validating the determined license-types.
-    ///         Any license-type which is not in the whitelist will cause the validation to fail.
+    ///         For composite licenses, AND requires both sides and OR requires at least one.
     ///     </para>
     ///     <para>
     ///         This option is mutually exclusive with "LicenseTypeBlacklist" and "LicenseTypeBlacklistFilePath"
@@ -480,8 +480,7 @@ public static class ExtractLicensesSettingsExtensions
     /// <summary>
     ///     <para>
     ///         Set a list of license-types, which are the only ones disallowed, when validating the determined license-types.
-    ///         Any license-type that is the same as within that blacklist will cause the validation to fail. Any other
-    ///         license-type is allowed.
+    ///         For composite licenses, AND requires both sides and OR requires at least one.
     ///     </para>
     ///     <para>
     ///         This option is mutually exclusive with "LicenseTypeWhitelist" and LicenseTypeWhitelistFilePath"
@@ -515,8 +514,7 @@ public static class ExtractLicensesSettingsExtensions
     ///     <para>
     ///         Set a path to a JSON-File (local or remote - remote will be downloaded automatically if available) containing
     ///         a list of license-types, which are the only ones disallowed, when validating the determined license-types.
-    ///         Any license-type that is the same as within that blacklist will cause the validation to fail. Any other
-    ///         license-type is allowed.
+    ///         For composite licenses, AND requires both sides and OR requires at least one.
     ///     </para>
     ///     <para>
     ///         This option is mutually exclusive with "LicenseTypeWhitelist" and "LicenseTypeWhitelistFilePath"

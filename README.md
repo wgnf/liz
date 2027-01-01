@@ -38,6 +38,21 @@
   - Exclude projects by file-path using [glob-patterns](https://github.com/dazinator/DotNet.Glob/tree/3.1.3#patterns)
   - Exclude packages by name using [glob-patterns](https://github.com/dazinator/DotNet.Glob/tree/3.1.3#patterns)
 
+### Composite license expressions
+
+Liz evaluates the [NuGet license expression](https://learn.microsoft.com/en-us/nuget/reference/nuspec#license)
+against the configured whitelist or blacklist. Both sides of `AND` must pass. An `OR` needs at least one
+allowed choice. Liz warns when the package passes but some choices are disallowed.
+
+For example, with only `MIT` and `ISC` on the whitelist, `MIT AND ISC` passes, `MIT OR Apache-2.0`
+passes with a warning, and `MIT AND Apache-2.0` fails. `AND` binds more tightly than `OR`.
+Use parentheses to group alternatives. Include any `+` suffix or `WITH` exception in the list entry.
+
+The console shows the declared expression. In JSON, `LicenseInformation.Expression` preserves the
+compound expression and `LicenseInformation.Types` lists each distinct choice in declaration order.
+The package's license URL and text are still collected. Types inferred from them cannot change the
+declared alternatives. Single identifiers and unrecognized values keep their previous behavior.
+
 ### Planned features
 
 - [#11](https://github.com/wgnf/liz/issues/11) & [#12](https://github.com/wgnf/liz/issues/12) Mapping from package-reference to license-information

@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace Liz.Core.License.Contracts.Models;
 
@@ -21,10 +22,20 @@ public sealed class LicenseInformation
     }
 
     /// <summary>
-    ///     The types of a license as an SPDX-ID (see https://spdx.org/licenses/)
+    ///     Distinct license types in declaration order, including any + suffix or WITH exception.
     /// </summary>
     /// <example>MIT</example>
-    public IEnumerable<string> Types => _types;
+    public IEnumerable<string> Types => ParsedExpression?.Types ?? _types;
+
+    /// <summary>
+    ///     The original compound license expression, including the operators between <see cref="Types"/>.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Expression => ParsedExpression?.Text;
+
+    internal LicenseExpression? ParsedExpression { get; set; }
+
+    internal string DisplayTypes => Expression ?? string.Join(", ", Types);
 
     /// <summary>
     ///     The URL of the license
@@ -47,7 +58,7 @@ public sealed class LicenseInformation
 
         builder.Append(nameof(LicenseInformation));
         builder.Append(" { ");
-        builder.Append($"{nameof(Types)}={string.Join(", ", Types)}, ");
+        builder.Append($"{nameof(Types)}={DisplayTypes}, ");
         builder.Append($"{nameof(Url)}={Url}");
         // leaving out 'Text' because it can be quite long
         builder.Append(" }");
@@ -63,8 +74,8 @@ public sealed class LicenseInformation
             throw new ArgumentException("Value cannot be null or whitespace.", nameof(licenseType));
         }
 
-        // no need to add if already contained
-        if (_types.Contains(licenseType))
+        // Inferred types must not add alternatives to a declared expression.
+        if (ParsedExpression != null || _types.Contains(licenseType))
         {
             return;
         }

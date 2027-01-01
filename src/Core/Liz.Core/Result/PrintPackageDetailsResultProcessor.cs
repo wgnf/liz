@@ -55,7 +55,7 @@ internal sealed class PrintPackageDetailsResultProcessor : IResultProcessor
             var name = packageReference.Name;
             var version = packageReference.Version;
             var hasText = string.IsNullOrWhiteSpace(packageReference.LicenseInformation.Text) ? "No" : "Yes";
-            var types = string.Join(", ", packageReference.LicenseInformation.Types);
+            var types = packageReference.LicenseInformation.DisplayTypes;
             var url = packageReference.LicenseInformation.Url;
 
             messageBuilder.AppendLine($"{name,-60} {version,-15} {hasText,-5} {types,-20} {url}");
