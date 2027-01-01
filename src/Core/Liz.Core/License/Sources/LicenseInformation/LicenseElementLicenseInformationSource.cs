@@ -131,7 +131,12 @@ internal sealed class LicenseElementLicenseInformationSource : ILicenseInformati
         GetLicenseInformationContext licenseInformationContext,
         string licenseElementValue)
     {
-        licenseInformationContext.LicenseInformation.AddLicenseType(licenseElementValue);
+        var information = licenseInformationContext.LicenseInformation;
+        information.ParsedExpression = LicenseExpression.TryParse(licenseElementValue);
+        if (information.ParsedExpression == null)
+        {
+            information.AddLicenseType(licenseElementValue);
+        }
     }
 
     private async Task HandleLicenseFileAsync(
